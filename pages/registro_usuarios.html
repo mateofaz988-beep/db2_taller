@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Empresarial - Registro y Login</title>
+    <link rel="stylesheet" href="../css/registro_usuario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-building"></i>
+                <h1>ERP Empresarial</h1>
+            </a>
+            <nav class="nav">
+                <a href="../index.html">Inicio</a>
+                <a href="registro_usuarios.html" class="active">Acceso</a>
+                <a href="formulario.html">Dashboard</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="auth-container">
+            <!-- Toggle Buttons -->
+            <div class="auth-toggle">
+                <button class="toggle-btn active" data-target="login">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                <button class="toggle-btn" data-target="registro">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <section id="login" class="auth-form active">
+                <div class="form-header">
+                    <h2>Bienvenido de Nuevo</h2>
+                    <p>Ingresa tus credenciales para acceder al sistema</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i> Correo Electrónico
+                        </label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            name="email" 
+                            placeholder="tu@correo.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i> Contraseña
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                name="password" 
+                                placeholder="••••••••" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" data-target="login-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+
+                    <div class="divider">
+                        <span>O continúa con</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="btn-social btn-github">
+                            <i class="fab fa-github"></i> GitHub
+                        </button>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <p>¿No tienes una cuenta? <a href="#" onclick="switchForm('registro')">Regístrate aquí</a></p>
+                </div>
+
+                <!-- Mensajes de alerta -->
+                <div id="login-message" class="message"></div>
+            </section>
+
+            <!-- Registration Form -->
+            <section id="registro" class="auth-form">
+                <div class="form-header">
+                    <h2>Crear Cuenta Nueva</h2>
+                    <p>Completa el formulario para unirte al sistema</p>
+                </div>
+
+                <form id="registroForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registro-nombre">
+                                <i class="fas fa-user"></i> Nombre Completo
+                            </label>
+                            <input 
+                                type="text" 
+                                id="registro-nombre" 
+                                name="nombre" 
+                                placeholder="Juan Pérez" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registro-apellido">
+                                <i class="fas fa-user-tag"></i> Apellido
+                            </label>
+                            <input 
+                                type="text" 
+                                id="registro-apellido" 
+                                name="apellido" 
+                                placeholder="González" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registro-email">
+                            <i class="fas fa-envelope"></i> Correo Electrónico
+                        </label>
+                        <input 
+                            type="email" 
+                            id="registro-email" 
+                            name="email" 
+                            placeholder="tu@correo.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registro-telefono">
+                            <i class="fas fa-phone"></i> Teléfono
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="registro-telefono" 
+                            name="telefono" 
+                            placeholder="+1 234 567 890" 
+                            pattern="[0-9+\-\s]+"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registro-rol">
+                            <i class="fas fa-user-shield"></i> Rol en la Empresa
+                        </label>
+                        <select id="registro-rol" name="rol" required>
+                            <option value="">Selecciona un rol</option>
+                            <option value="1">Administrador</option>
+                            <option value="2">Gerente</option>
+                            <option value="3">Vendedor</option>
+                            <option value="4">Auditor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registro-password">
+                            <i class="fas fa-lock"></i> Contraseña
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="registro-password" 
+                                name="password" 
+                                placeholder="••••••••" 
+                                required
+                                minlength="8"
+                            >
+                            <button type="button" class="toggle-password" data-target="registro-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Fortaleza de contraseña</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registro-confirm-password">
+                            <i class="fas fa-lock"></i> Confirmar Contraseña
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="registro-confirm-password" 
+                                name="confirm_password" 
+                                placeholder="••••••••" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" data-target="registro-confirm-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="password-match" class="password-match"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>Acepto los <a href="#">términos y condiciones</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>¿Ya tienes una cuenta? <a href="#" onclick="switchForm('login')">Inicia sesión aquí</a></p>
+                </div>
+
+                <!-- Mensajes de alerta -->
+                <div id="registro-message" class="message"></div>
+            </section>
+
+            <!-- Info Side Panel -->
+            <aside class="info-panel">
+                <div class="info-content">
+                    <h3>Beneficios de tu Cuenta</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Acceso al dashboard empresarial</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Gestión de ventas en tiempo real</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Control de inventario automatizado</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Reportes y auditoría completa</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Seguridad de datos con PostgreSQL</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="info-image">
+                    <i class="fas fa-database"></i>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 ERP Empresarial. Todos los derechos reservados.</p>
+            <p>Proyecto TALLER1_BD2 - Base de Datos PostgreSQL</p>
+        </footer>
+    </div>
+
+    <script src="../js/formulario_usuario.js"></script>
+</head>
+</body>
+</html>
